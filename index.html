@@ -6,6 +6,7 @@ body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-i
 .tuslar{display:grid;grid-template-columns:repeat(4,45px);gap:0.5rem}
 button{width:45px;height:45px;font-size:1.2rem;border:none;border-radius:8px;background:#eee;cursor:pointer}
 button:hover{background:#ddd}
+button.focus{outline:3px solid #4caf50}
 button.esit{background:#4caf50;color:#fff;grid-column:span 2}
 button.esit:hover{background:#43a047}
 button.temizle{background:#f44336;color:#fff}
@@ -17,4 +18,4 @@ button.temizle:hover{background:#d32f2f}
 <button onclick="ekle('4')">4</button><button onclick="ekle('5')">5</button><button onclick="ekle('6')">6</button><button onclick="hesapla()">=</button>
 <button onclick="ekle('1')">1</button><button onclick="ekle('2')">2</button><button onclick="ekle('3')">3</button><button onclick="ekle('0')">0</button>
 <button onclick="ekle('.')">.</button><button class="esit" onclick="hesapla()">=</button></div></div>
-<script>const ekran=document.getElementById('ekran');const gecmisEl=document.getElementById('gecmis');function ekle(d){ekran.value+=d}function temizle(){ekran.value='';gecmisEl.textContent=''}function hesapla(){try{const s=ekran.value;if(!s)return;gecmisEl.textContent=s+' =';ekran.value=eval(s)}catch(e){ekran.value='Hata'}}document.addEventListener('keydown',e=>{const k=e.key;if('0123456789+-*/.'.includes(k))ekle(k);if(k==='Enter')hesapla();if(k==='Escape')temizle();})</script></body></html>
+<script>const ekran=document.getElementById('ekran');const gecmisEl=document.getElementById('gecmis');const tuslar=document.querySelectorAll('.tuslar button');let fokus=0;function sec(i){tuslar.forEach((t,x)=>t.classList.toggle('focus',x===i));fokus=i}function ekle(d){ekran.value+=d}function temizle(){ekran.value='';gecmisEl.textContent=''}function hesapla(){try{const s=ekran.value;if(!s)return;gecmisEl.textContent=s+' =';ekran.value=eval(s)}catch(e){ekran.value='Hata'}}document.addEventListener('keydown',e=>{const k=e.key;if('0123456789+-*/.'.includes(k))ekle(k);if(k==='Enter')hesapla();if(k==='Escape')temizle();if(k==='ArrowRight'){fokus=(fokus+1)%tuslar.length;sec(fokus)}if(k==='ArrowLeft'){fokus=(fokus-1+tuslar.length)%tuslar.length;sec(fokus)}})tuslar.forEach((t,i)=>t.onclick=()=>sec(i))</script></body></html>
