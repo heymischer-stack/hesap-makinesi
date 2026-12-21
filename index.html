@@ -1,52 +1,19 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hesap Makinesi</title>
-<style>
-  body { font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 2rem; background: #f5f5f5; }
-  .calc { background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-  #ekran { width: 200px; height: 40px; font-size: 1.5rem; text-align: right; margin-bottom: 0.75rem; padding: 0 0.5rem; border: 1px solid #ccc; border-radius: 6px; }
-  .tuslar { display: grid; grid-template-columns: repeat(4, 45px); gap: 0.5rem; }
-  button { width: 45px; height: 45px; font-size: 1.2rem; border: none; border-radius: 8px; background: #eee; cursor: pointer; }
-  button:hover { background: #ddd; }
-  button.esit { background: #4caf50; color: #fff; grid-column: span 2; }
-  button.esit:hover { background: #43a047; }
-  button.temizle { background: #f44336; color: #fff; }
-  button.temizle:hover { background: #d32f2f; }
-</style>
-</head>
-<body>
-<h2>Basit Hesap Makinesi</h2>
-<div class="calc">
-  <input type="text" id="ekran" readonly>
-  <div class="tuslar">
-    <button onclick="temizle()" class="temizle">C</button>
-    <button onclick="ekle('/')">/</button>
-    <button onclick="ekle('*')">×</button>
-    <button onclick="ekle('-')">−</button>
-    <button onclick="ekle('7')">7</button>
-    <button onclick="ekle('8')">8</button>
-    <button onclick="ekle('9')">9</button>
-    <button onclick="ekle('+')">+</button>
-    <button onclick="ekle('4')">4</button>
-    <button onclick="ekle('5')">5</button>
-    <button onclick="ekle('6')">6</button>
-    <button onclick="hesapla()">=</button>
-    <button onclick="ekle('1')">1</button>
-    <button onclick="ekle('2')">2</button>
-    <button onclick="ekle('3')">3</button>
-    <button onclick="ekle('0')">0</button>
-    <button onclick="ekle('.')">.</button>
-    <button class="esit" onclick="hesapla()">=</button>
-  </div>
-</div>
-<script>
-const ekran = document.getElementById('ekran');
-function ekle(d) { ekran.value += d; }
-function temizle() { ekran.value = ''; }
-function hesapla() { try { ekran.value = eval(ekran.value); } catch(e) { ekran.value = 'Hata'; } }
-</script>
-</body>
-</html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Hesap Makinesi</title><style>
+body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:2rem;background:#f5f5f5}
+.calc{background:#fff;padding:1.5rem;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+#ekran{width:200px;height:40px;font-size:1.5rem;text-align:right;margin-bottom:0.75rem;padding:0 0.5rem;border:1px solid #ccc;border-radius:6px}
+.tuslar{display:grid;grid-template-columns:repeat(4,45px);gap:0.5rem}
+button{width:45px;height:45px;font-size:1.2rem;border:none;border-radius:8px;background:#eee;cursor:pointer}
+button:hover{background:#ddd}
+button.esit{background:#4caf50;color:#fff;grid-column:span 2}
+button.esit:hover{background:#43a047}
+button.temizle{background:#f44336;color:#fff}
+button.temizle:hover{background:#d32f2f}
+</style></head><body><h2>Basit Hesap Makinesi</h2><div class="calc"><input type="text" id="ekran" readonly><div class="tuslar">
+<button onclick="temizle()" class="temizle">C</button><button onclick="ekle('/')">/</button><button onclick="ekle('*')">×</button><button onclick="ekle('-')">−</button>
+<button onclick="ekle('7')">7</button><button onclick="ekle('8')">8</button><button onclick="ekle('9')">9</button><button onclick="ekle('+')">+</button>
+<button onclick="ekle('4')">4</button><button onclick="ekle('5')">5</button><button onclick="ekle('6')">6</button><button onclick="hesapla()">=</button>
+<button onclick="ekle('1')">1</button><button onclick="ekle('2')">2</button><button onclick="ekle('3')">3</button><button onclick="ekle('0')">0</button>
+<button onclick="ekle('.')">.</button><button class="esit" onclick="hesapla()">=</button></div></div>
+<script>const ekran=document.getElementById('ekran');function ekle(d){ekran.value+=d}function temizle(){ekran.value=''}function hesapla(){try{ekran.value=eval(ekran.value)}catch(e){ekran.value='Hata'}}</script></body></html>
